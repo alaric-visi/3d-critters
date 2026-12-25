@@ -1,0 +1,21 @@
+{
+  "name": "cockroach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cockroach scuttling across worn ceramic tile, with bead-like antennae and legs placed by inverse kinematics.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.128.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

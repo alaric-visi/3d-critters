@@ -1,0 +1,21 @@
+{
+  "name": "bumblebee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A bumblebee working between open air and its nest, a mossy hollow with a brood clump and honey pots.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.128.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
