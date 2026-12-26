@@ -6,22 +6,22 @@ Each critter is a self-contained project in its own directory, with its own depe
 
 ## The critters
 
-| Project | What it shows |
-| --- | --- |
-| [Brazilian Treehopper](brazilian-treehopper/README.md) | An insect with a cluster of hollow globes on its head, creeping along a plant stem |
-| [Bumblebee](bumblebee/README.md) | Working between open air and its nest, a mossy hollow with a brood clump and honey pots |
-| [Butterfly](butterfly/README.md) | Iridescent, flexing wings visiting a purple coneflower |
-| [Cockroach](cockroach/README.md) | Scuttling across worn ceramic tile |
-| [Diatoms](diatoms/README.md) | Glass-shelled diatoms drifting in the sunlit upper ocean |
-| [Dragon](dragon/README.md) | Circling and perching on a rock pinnacle above a sea of clouds |
-| [Giraffe-Necked Weevil](giraffe-weevil/README.md) | Rolling a leaf into a cradle for its egg |
-| [Hammerhead Worm](hammerhead-worm/README.md) | Hunting an earthworm in a rain-soaked garden bed at night |
-| [Locust](locust/README.md) | Crossing sandy ground, with jumping hind legs and fan-folded hindwings |
-| [Desert Scorpion](scorpion/README.md) | Hunting a cricket on a moonlit clay pan |
-| [Orb-Weaver Spider](spider/README.md) | Catching moths in a web that ripples when touched |
-| [Tardigrade](tardigrade/README.md) | Walking over a moss leaf, styled like dark-field microscopy |
-| [Trilobite Beetle](trilobite-beetle/README.md) | Creeping along a rotting, mossy log |
-| [Wasp](wasp/README.md) | Gathering wood fibre from a weathered fence |
+| Preview | Project | What it shows |
+| --- | --- | --- |
+| [<img src="brazilian-treehopper/docs/screenshots/treehopper.jpg" width="240" alt="Brazilian Treehopper">](brazilian-treehopper/README.md) | [Brazilian Treehopper](brazilian-treehopper/README.md) | An insect with a cluster of hollow globes on its head, creeping along a plant stem |
+| [<img src="bumblebee/docs/screenshots/nest-and-bee.jpg" width="240" alt="Bumblebee">](bumblebee/README.md) | [Bumblebee](bumblebee/README.md) | Working between open air and its nest, a mossy hollow with a brood clump and honey pots |
+| [<img src="butterfly/docs/screenshots/basking.jpg" width="240" alt="Butterfly">](butterfly/README.md) | [Butterfly](butterfly/README.md) | Iridescent, flexing wings visiting a purple coneflower |
+| [<img src="cockroach/docs/screenshots/cockroach.jpg" width="240" alt="Cockroach">](cockroach/README.md) | [Cockroach](cockroach/README.md) | Scuttling across worn ceramic tile |
+| [<img src="diatoms/docs/screenshots/opening.jpg" width="240" alt="Diatoms">](diatoms/README.md) | [Diatoms](diatoms/README.md) | Glass-shelled diatoms drifting in the sunlit upper ocean |
+| [<img src="dragon/docs/screenshots/roar.jpg" width="240" alt="Dragon">](dragon/README.md) | [Dragon](dragon/README.md) | Circling and perching on a rock pinnacle above a sea of clouds |
+| [<img src="giraffe-weevil/docs/screenshots/display.jpg" width="240" alt="Giraffe-Necked Weevil">](giraffe-weevil/README.md) | [Giraffe-Necked Weevil](giraffe-weevil/README.md) | Rolling a leaf into a cradle for its egg |
+| [<img src="hammerhead-worm/docs/screenshots/opening.jpg" width="240" alt="Hammerhead Worm">](hammerhead-worm/README.md) | [Hammerhead Worm](hammerhead-worm/README.md) | Hunting an earthworm in a rain-soaked garden bed at night |
+| [<img src="locust/docs/screenshots/locust.jpg" width="240" alt="Locust">](locust/README.md) | [Locust](locust/README.md) | Crossing sandy ground, with jumping hind legs and fan-folded hindwings |
+| [<img src="scorpion/docs/screenshots/natural.jpg" width="240" alt="Desert Scorpion">](scorpion/README.md) | [Desert Scorpion](scorpion/README.md) | Hunting a cricket on a moonlit clay pan |
+| [<img src="spider/docs/screenshots/natural.jpg" width="240" alt="Orb-Weaver Spider">](spider/README.md) | [Orb-Weaver Spider](spider/README.md) | Catching moths in a web that ripples when touched |
+| [<img src="tardigrade/docs/screenshots/opening.jpg" width="240" alt="Tardigrade">](tardigrade/README.md) | [Tardigrade](tardigrade/README.md) | Walking over a moss leaf, styled like dark-field microscopy |
+| [<img src="trilobite-beetle/docs/screenshots/opening.jpg" width="240" alt="Trilobite Beetle">](trilobite-beetle/README.md) | [Trilobite Beetle](trilobite-beetle/README.md) | Creeping along a rotting, mossy log |
+| [<img src="wasp/docs/screenshots/opening.jpg" width="240" alt="Wasp">](wasp/README.md) | [Wasp](wasp/README.md) | Gathering wood fibre from a weathered fence |
 
 ## Getting started
 

@@ -1,39 +1,33 @@
-/** Entry point: assembles the scene in order and runs the frame loop. */
-import * as THREE from 'three';
+/** Entry point: runs the frame loop. */
 import './style.css';
-// Modules build their part of the scene when first imported, and the seeded random generator
-// is shared, so this import order is significant.
-import { reduceMotion, V3 } from './utils';
-import { camera, renderer, scene } from './scene';
-import { U_TIME } from './iridescence';
-import './helpers';
-import './textures';
-import './beetle';
-import './log';
+import { moveFloor } from './environment';
+import './log/bark';
+import './log/fungi';
+import './log/moss';
+import './motes';
+import { movePieces } from './log/pieces';
 import { update } from './behaviour';
-import { dragging, cam } from './controls';
+import { moveCamera } from './controls';
+import { watchFrameRate } from './quality';
+import { uTime } from './scene';
+import { drawFrame } from './view';
+import { uScroll } from './world';
 
-const clock = new THREE.Clock();
-let time = 0;
+const LONGEST_STEP = 1 / 30;
+let last = performance.now();
+
 function frame() {
   requestAnimationFrame(frame);
-  const dt = Math.min(clock.getDelta(), 1 / 30);
-  time += dt;
-  U_TIME.value = time;
-  update(dt, time);
-  if (!dragging && !reduceMotion) cam.auto += dt * 0.07;
-  cam.yaw += (cam.tYaw - cam.yaw) * 0.08;
-  cam.pitch += (cam.tPitch - cam.pitch) * 0.08;
-  cam.dist += (cam.tDist - cam.dist) * 0.08;
-  const y = cam.yaw + cam.auto,
-    p = cam.pitch,
-    tg = V3(0, 0.15, 0.1);
-  camera.position.set(
-    tg.x + Math.sin(y) * Math.cos(p) * cam.dist,
-    tg.y + Math.sin(p) * cam.dist,
-    tg.z + Math.cos(y) * Math.cos(p) * cam.dist,
-  );
-  camera.lookAt(tg);
-  renderer.render(scene, camera);
+  const now = performance.now();
+  const elapsed = now - last;
+  last = now;
+  watchFrameRate(elapsed);
+  const dt = Math.min(elapsed / 1000, LONGEST_STEP);
+  uTime.value += dt;
+  update(dt, uTime.value);
+  movePieces(uScroll.value);
+  moveFloor(uScroll.value);
+  moveCamera(dt);
+  drawFrame();
 }
 frame();

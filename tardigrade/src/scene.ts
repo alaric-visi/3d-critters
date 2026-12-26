@@ -1,63 +1,46 @@
-/**
- * RENDERER / SCENE  (dark-field microscope look)
- */
+/** Renderer, scene, camera and the uniforms every shader shares. */
 import * as THREE from 'three';
+import { onQuality } from './quality';
 
 export const canvas = document.getElementById('c') as HTMLCanvasElement;
-export const renderer = new THREE.WebGLRenderer({
-  canvas,
-  antialias: true,
-  alpha: true,
-  powerPreference: 'high-performance',
-});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
+/** `view.ts` draws the scene in a buffer of its own, so the page's needs no antialiasing, depth or stencil. */
+export const renderer = new THREE.WebGLRenderer({ canvas, depth: false, stencil: false, powerPreference: 'high-performance' });
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-export const ANISO = renderer.capabilities.getMaxAnisotropy();
+renderer.shadowMap.type = THREE.PCFShadowMap;
+/** Enough to keep grazing surfaces sharp; more costs bandwidth for little gain. */
+export const ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+
 export const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x030a0c, 0.07);
-export const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.03, 200);
-(function () {
-  const c = document.createElement('canvas');
-  c.width = 1024;
-  c.height = 512;
-  const x = c.getContext('2d')!;
-  const g = x.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0, '#1c3a40');
-  g.addColorStop(0.45, '#0a1416');
-  g.addColorStop(0.55, '#123018');
-  g.addColorStop(1, '#020604');
-  x.fillStyle = g;
-  x.fillRect(0, 0, 1024, 512);
-  (
-    [
-      [200, 120, 200, '#7a55ff', 0.55],
-      [780, 90, 220, '#22d3ff', 0.55],
-      [540, 300, 260, '#ff3fa4', 0.32],
-      [960, 260, 200, '#ffd36e', 0.3],
-      [80, 330, 240, '#2affc2', 0.3],
-      [640, 60, 90, '#ffffff', 0.5],
-    ] as const
-  ).forEach((b) => {
-    const rg = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
-    rg.addColorStop(0, b[3]);
-    rg.addColorStop(1, 'rgba(0,0,0,0)');
-    x.globalAlpha = b[4];
-    x.fillStyle = rg;
-    x.beginPath();
-    x.arc(b[0], b[1], b[2], 0, 7);
-    x.fill();
-  });
-  const tex = new THREE.CanvasTexture(c);
-  tex.mapping = THREE.EquirectangularReflectionMapping;
-  tex.encoding = THREE.sRGBEncoding;
-  const pm = new THREE.PMREMGenerator(renderer);
-  pm.compileEquirectangularShader();
-  scene.environment = pm.fromEquirectangular(tex).texture;
-  pm.dispose();
-  tex.dispose();
-})();
+/** Given as finished display colour, which is what fog blends to. */
+export const FOG = { color: new THREE.Color(0x03100f), density: 0.075 };
+scene.fog = new THREE.FogExp2(FOG.color.getHex(), FOG.density);
+export const camera = new THREE.PerspectiveCamera(42, 1, 0.03, 100);
+
+/** Below this width the camera stands further back. */
+export const NARROW = 480;
+/** Drawing order, after everything solid. What is hidden behind the animal and the leaf can then be skipped. */
+export const LAYER = { leaf: 1, backdrop: 2, leavesBelow: 3, skinDepth: 4, skin: 5, water: 6, motes: 7 };
+
+export const uTime = { value: 0 };
+/** World size of one pixel at unit distance, for sizing drifting specks. */
+export const uPixel = { value: 0.001 };
+
+const MAX_PIXEL_RATIO = 2;
+let pixelBudget = Infinity;
+
+export function fitView() {
+  const fits = Math.sqrt(pixelBudget / (innerWidth * innerHeight));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO, fits));
+  renderer.setSize(innerWidth, innerHeight);
+  camera.fov = innerWidth < NARROW ? 58 : innerWidth < 768 ? 50 : 42;
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  uPixel.value = (2 * Math.tan((camera.fov * Math.PI) / 360)) / renderer.domElement.height;
+}
+onQuality((q) => {
+  pixelBudget = q.pixels;
+  fitView();
+});
